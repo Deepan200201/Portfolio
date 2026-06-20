@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitShop Case Study | Deepan M Portfolio</title>
+  <meta name="description" content="Detailed case study of GitShop: a FastAPI and Next.js full-stack e-commerce system.">
+  <meta name="author" content="Deepan M">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css?v=7">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  
+  <style>
+    /* Case Study Custom Styles overriding or adding to styles.css */
+    .case-study-hero {
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+      background: linear-gradient(180deg, rgba(var(--accent-cyan-rgb), 0.05) 0%, transparent 100%);
+      text-align: center;
+      position: relative;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      transition: transform var(--transition-fast);
+    }
+    
+    .back-link:hover {
+      transform: translateX(-5px);
+      color: var(--accent-purple);
+    }
+    
+    .case-study-title {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+    
+    .case-study-subtitle {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+      margin: 0 auto 2rem auto;
+      line-height: 1.4;
+    }
+    
+    .case-study-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    
+    /* Interactive Gallery Styles */
+    .gallery-container {
+      margin-bottom: 4rem;
+    }
+    
+    .gallery-main-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--accent-cyan-rgb), 0.1);
+      border: 1px solid var(--border-color);
+      aspect-ratio: 16/9;
+      background-color: var(--bg-secondary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    
+    .gallery-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform var(--transition-slow);
+    }
+    
+    .gallery-main-wrapper:hover .gallery-main-img {
+      transform: scale(1.015);
+    }
+    
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      z-index: 10;
+    }
+    
+    .gallery-nav-btn:hover {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .gallery-nav-prev { left: 1.5rem; }
+    .gallery-nav-next { right: 1.5rem; }
+    
+    .gallery-caption-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 70%, transparent 100%);
+      padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+      color: #fff;
+      text-align: center;
+      z-index: 5;
+    }
+    
+    .gallery-caption-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    
+    .gallery-caption-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    
+    .gallery-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    
+    .gallery-thumb {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      aspect-ratio: 16/9;
+      background-color: var(--bg-secondary);
+      transition: border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
+      opacity: 0.6;
+    }
+    
+    .gallery-thumb:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    
+    .gallery-thumb.active {
+      border-color: var(--accent-cyan);
+      opacity: 1;
+    }
+    
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    /* Layout grid for details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    
+    .case-study-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    
+    .content-section {
+      scroll-margin-top: 6rem;
+    }
+    
+    .content-section h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+    
+    .content-section h3 i {
+      color: var(--accent-cyan);
+    }
+    
+    .content-section p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    
+    .content-section ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .content-section li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+    
+    .content-section li::before {
+      content: '⚡';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+    }
+    
+    /* Architecture Diagram styling */
+    .arch-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1.2fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .arch-node {
+      padding: 1.25rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .arch-node.frontend {
+      background: rgba(var(--accent-cyan-rgb), 0.1);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+    
+    .arch-node.backend {
+      background: rgba(var(--accent-purple-rgb), 0.1);
+      border: 1px solid var(--accent-purple);
+      color: var(--accent-purple);
+    }
+    
+    .arch-node.db {
+      background: rgba(22, 163, 74, 0.1);
+      border: 1px solid #16a34a;
+      color: #16a34a;
+    }
+    
+    .arch-node.pdf {
+      background: rgba(234, 88, 12, 0.1);
+      border: 1px solid #ea580c;
+      color: #ea580c;
+    }
+    
+    .arch-arrow {
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: bold;
+    }
+    
+    .arch-arrow-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    
+    /* Code highlight box styling */
+    .code-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      color: var(--text-primary);
+      margin: 1.5rem 0;
+    }
+    
+    .code-comment { color: var(--text-muted); }
+    .code-keyword { color: var(--accent-purple); font-weight: bold; }
+    .code-string { color: var(--accent-cyan); }
+    .code-function { color: #eab308; }
+    
+    /* Sidebar stats styling */
+    .sidebar-card {
+      padding: 2rem;
+      position: sticky;
+      top: 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+    
+    .sidebar-section h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+    
+    .sidebar-stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    
+    .stat-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    
+    .stat-val {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-medium) ease, visibility var(--transition-medium);
+    }
+    
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 2rem;
+      transition: transform var(--transition-fast);
+    }
+    
+    .lightbox-close:hover {
+      transform: scale(1.1) rotate(90deg);
+      color: var(--accent-cyan);
+    }
+    
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 8px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Responsive overrides */
+    @media (max-width: 992px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .sidebar-card {
+        position: static;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .case-study-title {
+        font-size: 2.25rem;
+      }
+      .case-study-subtitle {
+        font-size: 1.2rem;
+      }
+      .arch-diagram {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1rem;
+      }
+      .arch-arrow {
+        transform: rotate(90deg);
+        margin: 0.5rem 0;
+      }
+      .gallery-thumbnails {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .gallery-nav-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body class="scroller">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header" style="background-color: var(--bg-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color);">
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="Deepan M Portfolio Home">
+        <span class="logo-accent">&lt;</span>DM<span class="logo-accent"> /&gt;</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#skills" class="nav-link">Skills</a>
+        <a href="index.html#projects" class="nav-link active">Projects</a>
+        <a href="index.html#education" class="nav-link">Education</a>
+        <a href="index.html#certifications" class="nav-link">Certifications</a>
+        <a href="index.html#contact" class="nav-link contact-btn-nav">Get In Touch</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light theme">
+          <i data-lucide="moon" class="theme-icon-dark"></i>
+          <i data-lucide="sun" class="theme-icon-light"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="case-study-hero">
+    <div class="section-container">
+      <a href="index.html#projects" class="back-link">
+        <i data-lucide="arrow-left"></i> Back to Projects
+      </a>
+      <span class="section-tagline">Case Study</span>
+      <h1 class="case-study-title"><span class="text-gradient">GitShop</span></h1>
+      <h2 class="case-study-subtitle">A high-performance, modular full-stack e-commerce ecosystem built with FastAPI, Next.js, and MySQL.</h2>
+      
+      <div class="case-study-tags">
+        <span class="tag">FastAPI</span>
+        <span class="tag">Next.js 14</span>
+        <span class="tag">SQLModel</span>
+        <span class="tag">MySQL 8.0</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Shadcn UI</span>
+        <span class="tag">Docker Compose</span>
+        <span class="tag">Asynchronous PDF Engine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Screenshot Gallery -->
+  <section class="gallery-section" style="padding-top: 0;">
+    <div class="section-container">
+      <div class="gallery-container">
+        <!-- Main Viewer -->
+        <div class="gallery-main-wrapper" id="gallery-main-wrapper">
+          <button class="gallery-nav-btn gallery-nav-prev" id="gallery-prev" aria-label="Previous image">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <img src="images/gitshop/gitshop1.png" alt="GitShop screenshot" class="gallery-main-img" id="gallery-main">
+          <button class="gallery-nav-btn gallery-nav-next" id="gallery-next" aria-label="Next image">
+            <i data-lucide="chevron-right"></i>
+          </button>
+          
+          <div class="gallery-caption-overlay">
+            <h3 class="gallery-caption-title" id="gallery-caption-title">GitShop Landing Page</h3>
+            <p class="gallery-caption-desc" id="gallery-caption-desc">Browsing the catalog featuring glassmorphic designs, filtering, and role-specific workflows.</p>
+          </div>
+        </div>
+        
+        <!-- Thumbnails -->
+        <div class="gallery-thumbnails" id="gallery-thumbnails">
+          <div class="gallery-thumb active" data-index="0">
+            <img src="images/gitshop/gitshop1.png" alt="Landing page thumbnail">
+          </div>
+          <div class="gallery-thumb" data-index="1">
+            <img src="images/gitshop/gitshop2.png" alt="Login page thumbnail">
+          </div>
+          <div class="gallery-thumb" data-index="2">
+            <img src="images/gitshop/gitshop3.png" alt="Shop catalog thumbnail">
+          </div>
+          <div class="gallery-thumb" data-index="3">
+            <img src="images/gitshop/gitshop4.png" alt="Product details page thumbnail">
+          </div>
+          <div class="gallery-thumb" data-index="4">
+            <img src="images/gitshop/gitshop5.png" alt="Shopping cart page thumbnail">
+          </div>
+          <div class="gallery-thumb" data-index="5">
+            <img src="images/gitshop/gitshop6.png" alt="Order history page thumbnail">
+          </div>
+          <div class="gallery-thumb" data-index="6">
+            <img src="images/gitshop/gitshop7.png" alt="Seller dashboard thumbnail">
+          </div>
+          <div class="gallery-thumb" data-index="7">
+            <img src="images/gitshop/gitshop8.png" alt="Add product page thumbnail">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study Detailed Content -->
+  <section class="case-study-details" style="padding-top: 0;">
+    <div class="section-container">
+      <div class="details-grid">
+        
+        <!-- Case Study Left Column -->
+        <div class="case-study-content">
+          
+          <!-- Overview -->
+          <div class="content-section" id="overview">
+            <h3><i data-lucide="book-open"></i> Project Overview</h3>
+            <p>
+              GitShop is a robust, full-stack e-commerce web platform engineered to demonstrate a clean, modern, and highly scalable architecture. The system decouples the client-side user experience from the core transactional backend, supporting user registration and authentication for two distinct roles: <strong>Consumers (Buyers)</strong> and <strong>Sellers (Merchants)</strong>.
+            </p>
+            <p>
+              The system features a dynamic product catalog, multi-criteria category filtering, persistent shopping cart management, a verified customer review system, and a robust order checkout flow backed by an asynchronous PDF invoice generation engine.
+            </p>
+          </div>
+          
+          <!-- System Architecture -->
+          <div class="content-section" id="architecture">
+            <h3><i data-lucide="layers"></i> System Architecture</h3>
+            <p>
+              The application is split into microservices containerized with Docker Compose to ensure local isolation and direct service networking.
+            </p>
+            
+            <div class="arch-diagram glass-card">
+              <div class="arch-node frontend">
+                Next.js 14 Client<br><small>Port 3000</small>
+              </div>
+              <div class="arch-arrow">
+                <i data-lucide="arrow-right-left"></i>
+                <span class="arch-arrow-label">HTTP API</span>
+              </div>
+              <div class="arch-node backend">
+                FastAPI Gateway<br><small>Port 8001</small>
+              </div>
+              <div class="arch-arrow">
+                <i data-lucide="arrow-right-left"></i>
+                <span class="arch-arrow-label">SQLModel</span>
+              </div>
+              <div class="arch-node db">
+                MySQL 8.0<br><small>Port 3306</small>
+              </div>
+            </div>
+            
+            <p>
+              The <strong>Next.js Frontend</strong> communicates with the <strong>FastAPI Backend</strong> via structured JSON endpoints. To address typical deployment conflicts, host port <code>8001</code> is mapped to the internal container port <code>8000</code>. High-frequency uploads are handled locally via multi-part form payloads, saving media directories cleanly onto container storage networks.
+            </p>
+          </div>
+          
+          <!-- Technical Deep Dives -->
+          <div class="content-section" id="features">
+            <h3><i data-lucide="cpu"></i> Technical Implementation</h3>
+            
+            <h4 style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--text-primary);">1. Secure Stateless Authentication</h4>
+            <p>
+              Users are authenticated using stateless JSON Web Tokens (JWT). When signing in, password hashes are validated against the database using pre-hashed SHA-256 strings processed through <code>bcrypt</code>.
+            </p>
+            
+            <div class="code-box">
+              <span class="code-keyword">async def</span> <span class="code-function">get_current_user</span>(token: str = Depends(oauth2_scheme), db: Session = Depends(get_session)) -&gt; User:<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">try</span>:<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[security.ALGORITHM])<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;token_data = payload.get(<span class="code-string">"sub"</span>)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> token_data <span class="code-keyword">is</span> <span class="code-keyword">None</span>:<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">raise</span> credentials_exception<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">except</span> Exception <span class="code-keyword">as</span> e:<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">raise</span> credentials_exception<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;user = user_service.get_user_by_email(db, email=token_data)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> user
+            </div>
+            
+            <h4 style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--text-primary);">2. Asynchronous PDF Invoice Engine</h4>
+            <p>
+              To maintain sub-second response times on order checkouts, the invoice generation module runs asynchronously. When checkouts commit, details are passed to a Python <code>fpdf</code> canvas worker, creating and saving dynamic invoice PDFs in container storage, and appending links directly to order schemas.
+            </p>
+            
+            <h4 style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--text-primary);">3. Verified Review Validation</h4>
+            <p>
+              To guarantee catalog feedback integrity, reviews are strictly bound to legitimate orders. Before a review is processed, the backend joins the database's <code>Order</code> and <code>OrderItem</code> tables to verify the user has purchased the product.
+            </p>
+            
+            <div class="code-box">
+              <span class="code-comment"># Join query to verify checkout success before reviews are allowed</span><br>
+              statement = select(Order).join(OrderItem).where(<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Order.user_id == current_user.id,<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;OrderItem.product_id == review_in.product_id,<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Order.status == <span class="code-string">"completed"</span><br>
+              )
+            </div>
+          </div>
+          
+          <!-- Key Outcomes -->
+          <div class="content-section" id="outcomes">
+            <h3><i data-lucide="award"></i> Key Outcomes</h3>
+            <ul>
+              <li><strong>Zero Bottlenecks:</strong> Asynchronous background generation of invoice documents keeps user-facing checkout response times under 90ms.</li>
+              <li><strong>Role Isolation:</strong> Secure path routing blocks consumers from merchant settings and ensures sellers can only edit/delete their own products.</li>
+              <li><strong>Reliable Deployments:</strong> Fully dockerized environment variables and clean database synchronization script workflows support fast environment startups.</li>
+            </ul>
+          </div>
+          
+        </div>
+        
+        <!-- Case Study Right Column (Sidebar) -->
+        <div class="sidebar-column">
+          <div class="sidebar-card glass-card">
+            
+            <div class="sidebar-section">
+              <h4>Project Details</h4>
+              <div class="sidebar-stats-list">
+                <div class="stat-row">
+                  <span class="stat-label">Client / App</span>
+                  <span class="stat-val">GitShop</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Timeline</span>
+                  <span class="stat-val">2026</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Category</span>
+                  <span class="stat-val">Full Stack</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Status</span>
+                  <span class="stat-val" style="color: var(--accent-cyan);">Running</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="sidebar-section">
+              <h4>Primary Stack</h4>
+              <div class="tech-tag-container" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="tag">FastAPI</span>
+                <span class="tag">SQLModel</span>
+                <span class="tag">MySQL 8.0</span>
+                <span class="tag">Next.js 14</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">Docker Compose</span>
+                <span class="tag">fpdf Engine</span>
+              </div>
+            </div>
+            
+            <div class="sidebar-section">
+              <h4>GitHub Repository</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.4;">
+                Explore the clean architecture, Pydantic schemas, routing directories, and Next.js standalone configurations directly.
+              </p>
+              <a href="https://github.com/Deepan200201/GitShop" target="_blank" rel="noopener" class="btn btn-primary btn-block btn-sm">
+                <i data-lucide="github"></i>
+                <span>Source Code</span>
+              </a>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image">
+      <i data-lucide="x"></i>
+    </button>
+    <img src="" alt="Fullscreen view" class="lightbox-img" id="lightbox-img">
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer" style="margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--border-color); background-color: var(--bg-secondary);">
+    <div class="footer-container" style="max-width: var(--max-width); margin: 0 auto; padding-inline: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="footer-copy">&copy; 2026 Deepan M. All Rights Reserved.</p>
+      <p class="footer-tag">Designed &amp; Engineered with Passion</p>
+      <div class="footer-socials" style="display: flex; gap: 1rem;">
+        <a href="https://linkedin.com/in/deepan-manickam" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
+          <i data-lucide="linkedin"></i>
+        </a>
+        <a href="https://github.com/Deepan200201" target="_blank" rel="noopener" aria-label="GitHub Profile">
+          <i data-lucide="github"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Gallery and Lightbox Controller Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme toggler
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const htmlElement = document.documentElement;
+
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('portfolio-theme', newTheme);
+      });
+
+      // Gallery Data
+      const screenshots = [
+        {
+          src: 'images/gitshop/gitshop1.png',
+          title: 'GitShop Catalog Landing page',
+          desc: 'Browsing the product catalog featuring modern glassmorphic designs, filtering, and role-specific workflows.'
+        },
+        {
+          src: 'images/gitshop/gitshop2.png',
+          title: 'User Login Screen',
+          desc: 'Secure stateless authentication gateway utilizing JSON Web Tokens (JWT) for secure roles authorization.'
+        },
+        {
+          src: 'images/gitshop/gitshop3.png',
+          title: 'Shop Dashboard Catalog',
+          desc: 'Clean grid interface fetching products dynamically with pagination, price formatting, and availability checks.'
+        },
+        {
+          src: 'images/gitshop/gitshop4.png',
+          title: 'Product Details & Reviews',
+          desc: 'Detailed view of products featuring verified customer ratings, verified purchase checking, and direct checkout links.'
+        },
+        {
+          src: 'images/gitshop/gitshop5.png',
+          title: 'Cart Management View',
+          desc: 'Shopping cart tracking quantities, subtotal calculations, and synchronizing actions securely across sessions.'
+        },
+        {
+          src: 'images/gitshop/gitshop6.png',
+          title: 'Order Completed & Invoice Details',
+          desc: 'Order history panel serving invoice triggers and direct download links from backend file systems.'
+        },
+        {
+          src: 'images/gitshop/gitshop7.png',
+          title: 'Merchant Orders Control',
+          desc: 'Dashboard for sellers tracking transaction statuses, pending checkouts, package updates, and delivery timelines.'
+        },
+        {
+          src: 'images/gitshop/gitshop8.png',
+          title: 'Seller Product Management',
+          desc: 'Product listing panel allowing merchants to list new items, upload multiple images, and adjust stock counts.'
+        }
+      ];
+
+      let currentIndex = 0;
+
+      // Gallery elements
+      const mainImg = document.getElementById('gallery-main');
+      const captionTitle = document.getElementById('gallery-caption-title');
+      const captionDesc = document.getElementById('gallery-caption-desc');
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+      
+      // Lightbox elements
+      const mainImgWrapper = document.getElementById('gallery-main-wrapper');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      // Update gallery view
+      function updateGallery(index) {
+        currentIndex = index;
+        
+        // Update main image attributes
+        mainImg.src = screenshots[index].src;
+        captionTitle.textContent = screenshots[index].title;
+        captionDesc.textContent = screenshots[index].desc;
+        
+        // Update thumbnails active state
+        thumbs.forEach((thumb, i) => {
+          if (i === index) {
+            thumb.classList.add('active');
+          } else {
+            thumb.classList.remove('active');
+          }
+        });
+      }
+
+      // Event Listeners for Nav
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent triggering lightbox click
+        let newIndex = currentIndex - 1;
+        if (newIndex < 0) newIndex = screenshots.length - 1;
+        updateGallery(newIndex);
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent triggering lightbox click
+        let newIndex = currentIndex + 1;
+        if (newIndex >= screenshots.length) newIndex = 0;
+        updateGallery(newIndex);
+      });
+
+      // Thumbnails Click
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+          updateGallery(index);
+        });
+      });
+
+      // Lightbox controls
+      mainImgWrapper.addEventListener('click', () => {
+        lightboxImg.src = screenshots[currentIndex].src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Stop scrolling background
+      });
+
+      lightboxClose.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+
+      // Initialize Lucide icons on dynamic change
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

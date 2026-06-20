@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrendMindAI Case Study | Deepan M Portfolio</title>
+  <meta name="description" content="Detailed case study of TrendMindAI: a containerized GenAI reviews analytics and classification platform utilizing Google Gemini.">
+  <meta name="author" content="Deepan M">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css?v=7">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  
+  <style>
+    /* Case Study Custom Styles overriding or adding to styles.css */
+    .case-study-hero {
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+      background: linear-gradient(180deg, rgba(var(--accent-purple-rgb), 0.05) 0%, transparent 100%);
+      text-align: center;
+      position: relative;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      transition: transform var(--transition-fast);
+    }
+    
+    .back-link:hover {
+      transform: translateX(-5px);
+      color: var(--accent-purple);
+    }
+    
+    .case-study-title {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+    
+    .case-study-subtitle {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+      margin: 0 auto 2rem auto;
+      line-height: 1.4;
+    }
+    
+    .case-study-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    
+    /* Video Viewer Styles */
+    .video-container {
+      margin-bottom: 4rem;
+    }
+    
+    .video-main-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--accent-purple-rgb), 0.15);
+      border: 1px solid var(--border-color);
+      aspect-ratio: 16/9;
+      background-color: var(--bg-secondary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .video-player {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    
+    /* Layout grid for details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    
+    .case-study-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    
+    .content-section {
+      scroll-margin-top: 6rem;
+    }
+    
+    .content-section h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+    
+    .content-section h3 i {
+      color: var(--accent-purple);
+    }
+    
+    .content-section p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    
+    .content-section ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .content-section li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+    
+    .content-section li::before {
+      content: '⚡';
+      position: absolute;
+      left: 0;
+      color: var(--accent-purple);
+    }
+    
+    /* Architecture Diagram styling */
+    .arch-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1.2fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .arch-node {
+      padding: 1.25rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .arch-node.frontend {
+      background: rgba(var(--accent-cyan-rgb), 0.1);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+    
+    .arch-node.backend {
+      background: rgba(var(--accent-purple-rgb), 0.1);
+      border: 1px solid var(--accent-purple);
+      color: var(--accent-purple);
+    }
+    
+    .arch-node.db {
+      background: rgba(22, 163, 74, 0.1);
+      border: 1px solid #16a34a;
+      color: #16a34a;
+    }
+    
+    .arch-node.ai {
+      background: rgba(236, 72, 153, 0.1);
+      border: 1px solid #ec4899;
+      color: #ec4899;
+    }
+    
+    .arch-arrow {
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: bold;
+    }
+    
+    .arch-arrow-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    
+    /* Code highlight box styling */
+    .code-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      color: var(--text-primary);
+      margin: 1.5rem 0;
+    }
+    
+    .code-comment { color: var(--text-muted); }
+    .code-keyword { color: var(--accent-purple); font-weight: bold; }
+    .code-string { color: var(--accent-cyan); }
+    .code-function { color: #eab308; }
+    
+    /* Sidebar stats styling */
+    .sidebar-card {
+      padding: 2rem;
+      position: sticky;
+      top: 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+    
+    .sidebar-section h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+    
+    .sidebar-stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    
+    .stat-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    
+    .stat-val {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Responsive overrides */
+    @media (max-width: 992px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .sidebar-card {
+        position: static;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .case-study-title {
+        font-size: 2.25rem;
+      }
+      .case-study-subtitle {
+        font-size: 1.2rem;
+      }
+      .arch-diagram {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1rem;
+      }
+      .arch-arrow {
+        transform: rotate(90deg);
+        margin: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body class="scroller">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header" style="background-color: var(--bg-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color);">
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="Deepan M Portfolio Home">
+        <span class="logo-accent">&lt;</span>DM<span class="logo-accent"> /&gt;</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#skills" class="nav-link">Skills</a>
+        <a href="index.html#projects" class="nav-link active">Projects</a>
+        <a href="index.html#education" class="nav-link">Education</a>
+        <a href="index.html#certifications" class="nav-link">Certifications</a>
+        <a href="index.html#contact" class="nav-link contact-btn-nav">Get In Touch</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light theme">
+          <i data-lucide="moon" class="theme-icon-dark"></i>
+          <i data-lucide="sun" class="theme-icon-light"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="case-study-hero">
+    <div class="section-container">
+      <a href="index.html#projects" class="back-link">
+        <i data-lucide="arrow-left"></i> Back to Projects
+      </a>
+      <span class="section-tagline">Case Study</span>
+      <h1 class="case-study-title"><span class="text-gradient">TrendMindAI</span></h1>
+      <h2 class="case-study-subtitle">A containerized AI analytics platform clustering user Play Store reviews into actionable trend insights using Google Gemini.</h2>
+      
+      <div class="case-study-tags">
+        <span class="tag">React / Vite</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Docker Compose</span>
+        <span class="tag">Gemini 2.5 Flash</span>
+        <span class="tag">Google Play Scraper</span>
+        <span class="tag">SQLAlchemy</span>
+        <span class="tag">SQLite 3</span>
+        <span class="tag">Smart Window Gap-Filling</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Video Section -->
+  <section class="video-section" style="padding-top: 0;">
+    <div class="section-container">
+      <div class="video-container">
+        <!-- Video Viewer -->
+        <div class="video-main-wrapper" id="video-wrapper">
+          <video controls autoplay muted loop class="video-player">
+            <source src="images/trendmind/trendmind_demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study Detailed Content -->
+  <section class="case-study-details" style="padding-top: 0;">
+    <div class="section-container">
+      <div class="details-grid">
+        
+        <!-- Case Study Left Column -->
+        <div class="case-study-content">
+          
+          <!-- Overview -->
+          <div class="content-section" id="overview">
+            <h3><i data-lucide="book-open"></i> Project Overview</h3>
+            <p>
+              TrendMindAI is an automated feedback aggregation and deep analytics platform engineered to help mobile product managers, developers, and QA engineers instantly digest user feedback. Instead of manually auditing thousands of text reviews across different application instances, TrendMindAI handles review scraping, schedules background data runs, and utilizes state-of-the-art Generative AI to map free-form review text into structured trend topics.
+            </p>
+            <p>
+              The system features a custom React-based client dashboard designed with clean glassmorphic panels and fluid animations (via Framer Motion). Users can search any Android package ID, initiate a target date backfill, view multi-page review grids, track processing tasks in real time, and download structured CSV metrics files.
+            </p>
+          </div>
+          
+          <!-- System Architecture -->
+          <div class="content-section" id="architecture">
+            <h3><i data-lucide="layers"></i> System Architecture</h3>
+            <p>
+              The platform is designed as containerized microservices managed via Docker Compose to isolate the web environment, background scheduling loops, and local databases.
+            </p>
+            
+            <div class="arch-diagram glass-card">
+              <div class="arch-node frontend">
+                Vite React Client<br><small>Port 5173</small>
+              </div>
+              <div class="arch-arrow">
+                <i data-lucide="arrow-right-left"></i>
+                <span class="arch-arrow-label">REST API</span>
+              </div>
+              <div class="arch-node backend">
+                Flask Gateway &amp; Scheduler<br><small>Port 5000</small>
+              </div>
+              <div class="arch-arrow">
+                <i data-lucide="arrow-right-left"></i>
+                <span class="arch-arrow-label">Gemini API</span>
+              </div>
+              <div class="arch-node ai">
+                Gemini 2.5 Flash<br><small>Google AI</small>
+              </div>
+            </div>
+            
+            <p>
+              The <strong>React client</strong> initiates analysis batches and queries current status metrics via the <strong>Flask backend gateway</strong>. The Flask server spawns multi-threaded worker routines for data scraping and AI evaluation. When review data is retrieved, the backend packages review content and dispatches it to the <strong>Google Gemini API</strong> using structured few-shot classification prompts. The clustered categories and daily trends are then saved directly to the SQLite database via <strong>SQLAlchemy</strong>.
+            </p>
+          </div>
+          
+          <!-- Technical Deep Dives -->
+          <div class="content-section" id="features">
+            <h3><i data-lucide="cpu"></i> Technical Implementation</h3>
+            
+            <h4 style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--text-primary);">1. Smart Window Gap-Filling Scraper</h4>
+            <p>
+              To respect Google Play Store scraping constraints and optimize API consumption, TrendMindAI implements a smart window retrieval algorithm. Before fetching reviews, the system checks the SQLite database for existing records within the requested target window. It builds a set of missing dates and launches scraper sweeps targeting only the gap intervals, avoiding redundant server request loads.
+            </p>
+            
+            <h4 style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--text-primary);">2. Few-Shot Generative Topic Clustering</h4>
+            <p>
+              The core AI engine uses Google's <code>gemini-2.5-flash</code> model. The analyzer groups review text by date, aggregates keywords, and supplies existing database categories as context. This few-shot approach forces the LLM to output a strictly formatted JSON array containing dates, topics, category types (Issue, Request, Feedback), and occurrence counts.
+            </p>
+            
+            <div class="code-box">
+              <span class="code-keyword">def</span> <span class="code-function">extract_topics_multiday</span>(self, reviews_by_date, existing_topics=[]):<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;topic_context = <span class="code-string">", "</span>.join(existing_topics[:50])<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;prompt = <span class="code-string">f"""<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Analyze the following app reviews grouped by date. Identify key trends.<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Existing Topics: [{topic_context}] (Reuse these exact names if applicable)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Input Data: {json.dumps(reviews_by_date)}<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Output must be a JSON Object matching this schema:<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;{{ "YYYY-MM-DD": [{{"topic": "Login Failed", "category": "Issue", "count": 5}}] }}<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;"""</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;response = self.model.generate_content(prompt)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;text = response.text.replace(<span class="code-string">"```json"</span>, <span class="code-string">""</span>).replace(<span class="code-string">"```"</span>, <span class="code-string">""</span>).strip()<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> json.loads(text)
+            </div>
+            
+            <h4 style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--text-primary);">3. Rate Limit Respect &amp; Robust Backoffs</h4>
+            <p>
+              To handle high-volume data windows, reviews are scraped in chunks of 500, and AI requests are batched in groups of 5 dates. To respect Gemini API rate limits, the daemon threads sleep for 65 seconds between chunks and utilize exponential backoffs (via <code>tenacity</code>) to handle transient rate-limit errors (HTTP 429).
+            </p>
+          </div>
+          
+          <!-- Key Outcomes -->
+          <div class="content-section" id="outcomes">
+            <h3><i data-lucide="award"></i> Key Outcomes</h3>
+            <ul>
+              <li><strong>90% Time Reduction:</strong> Automated classification audits thousands of reviews in seconds, extracting critical developer bugs and features that would normally take hours of manual reading.</li>
+              <li><strong>Zero Duplicate Work:</strong> The smart window scraper resolves database intersections to query only missing dates, preventing redundant scrape runs.</li>
+              <li><strong>Interactive Real-Time Monitoring:</strong> The UI communicates with background daemon processes to display processing state updates, worker logs, and quick cancellations.</li>
+            </ul>
+          </div>
+          
+        </div>
+        
+        <!-- Case Study Right Column (Sidebar) -->
+        <div class="sidebar-column">
+          <div class="sidebar-card glass-card">
+            
+            <div class="sidebar-section">
+              <h4>Project Details</h4>
+              <div class="sidebar-stats-list">
+                <div class="stat-row">
+                  <span class="stat-label">Client / App</span>
+                  <span class="stat-val">TrendMindAI</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Timeline</span>
+                  <span class="stat-val">2026</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Category</span>
+                  <span class="stat-val">AI &amp; DevOps</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Status</span>
+                  <span class="stat-val" style="color: var(--accent-purple);">Completed</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="sidebar-section">
+              <h4>Primary Stack</h4>
+              <div class="tech-tag-container" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="tag">React / Vite</span>
+                <span class="tag">Flask</span>
+                <span class="tag">Docker Compose</span>
+                <span class="tag">Gemini API</span>
+                <span class="tag">SQLAlchemy</span>
+                <span class="tag">SQLite 3</span>
+                <span class="tag">Tenacity</span>
+              </div>
+            </div>
+            
+            <div class="sidebar-section">
+              <h4>GitHub Repository</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.4;">
+                Explore the Flask API structures, scraping loops, Gemini agent configurations, and React dashboard elements directly.
+              </p>
+              <a href="https://github.com/Deepan200201/TrendMindAI" target="_blank" rel="noopener" class="btn btn-primary btn-block btn-sm">
+                <i data-lucide="github"></i>
+                <span>Source Code</span>
+              </a>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer" style="margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--border-color); background-color: var(--bg-secondary);">
+    <div class="footer-container" style="max-width: var(--max-width); margin: 0 auto; padding-inline: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="footer-copy">&copy; 2026 Deepan M. All Rights Reserved.</p>
+      <p class="footer-tag">Designed &amp; Engineered with Passion</p>
+      <div class="footer-socials" style="display: flex; gap: 1rem;">
+        <a href="https://linkedin.com/in/deepan-manickam" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
+          <i data-lucide="linkedin"></i>
+        </a>
+        <a href="https://github.com/Deepan200201" target="_blank" rel="noopener" aria-label="GitHub Profile">
+          <i data-lucide="github"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme toggler
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const htmlElement = document.documentElement;
+
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('portfolio-theme', newTheme);
+      });
+
+      // Initialize Lucide icons
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

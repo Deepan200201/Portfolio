@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepan M | Portfolio | Software Engineer & DevOps Enthusiast</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portfolio of Deepan M, a Computer Science M.Tech graduate and former Nokia Intern specializing in Software Engineering, Automation Testing, Backend Development, DevOps, and Machine Learning.">
+  <meta name="keywords" content="Deepan M, Software Engineer, Backend Developer, Nokia Intern, VIT Vellore, Amrita Chennai, DevOps, Automation Testing, Python, Java, Robot Framework, Docker, Kubernetes, AWS, GAN, ML">
+  <meta name="author" content="Deepan M">
+  
+  <!-- Open Graph / Social Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deepan M | Personal Portfolio">
+  <meta property="og:description" content="Explore Deepan's projects, experience at Nokia, skills, and publications in Software Engineering and DevOps.">
+  <meta property="og:url" content="https://deepan.dev">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=7">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="scroller">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="progress" aria-hidden="true"></div>
+  
+  <!-- Scroll Sentinel for back-to-top button -->
+  <div class="scroll-sentinel" id="top-sentinel"></div>
+
+  <!-- Page Loading Animation -->
+  <div id="loader" class="loader-container">
+    <div class="loader-content">
+      <div class="loader-logo">DM</div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+      <p class="loader-text">Assembling Experience...</p>
+    </div>
+  </div>
+
+  <!-- Animated Glowing Background Blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header">
+    <div class="nav-container">
+      <a href="#hero" class="logo" aria-label="Deepan M Portfolio Home">
+        <span class="logo-accent">&lt;</span>DM<span class="logo-accent"> /&gt;</span>
+      </a>
+      <nav class="nav-links" id="nav-menu">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link contact-btn-nav">Get In Touch</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light theme">
+          <i data-lucide="moon" class="theme-icon-dark"></i>
+          <i data-lucide="sun" class="theme-icon-light"></i>
+        </button>
+        <button id="menu-toggle" class="menu-hamburger" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+          <i data-lucide="menu" class="icon-open"></i>
+          <i data-lucide="x" class="icon-close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <!-- Interactive Particle Canvas -->
+    <canvas id="particle-canvas" class="hero-canvas"></canvas>
+    
+    <div class="hero-content">
+      <div class="hero-badge reveal-item">
+        <span class="pulse-dot"></span> Ready to Deliver Impact
+      </div>
+      <h1 class="hero-title reveal-item">
+        Hi, I'm <span class="text-gradient">Deepan M</span>
+      </h1>
+      <h2 class="hero-subtitle reveal-item">
+        <span class="role-text">Software Engineer</span>
+      </h2>
+      <p class="hero-lead reveal-item">
+        M.Tech graduate and former Intern at <strong>Nokia</strong>. I architect reliable backend solutions, automate distributed networks, containerize full-stack systems, and design deep-learning models.
+      </p>
+      
+      <div class="hero-ctas reveal-item">
+        <a href="#projects" class="btn btn-primary">
+          <span>View Featured Projects</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          <span>Let's Connect</span>
+        </a>
+        <a href="Resume.pdf" download="Deepan_M_Resume.pdf" class="btn btn-tertiary" aria-label="Download Resume">
+          <i data-lucide="download"></i>
+          <span>Download Resume</span>
+        </a>
+      </div>
+
+      <div class="hero-socials reveal-item">
+        <a href="https://linkedin.com/in/deepan-manickam" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
+          <i data-lucide="linkedin"></i>
+        </a>
+        <a href="https://github.com/Deepan200201" target="_blank" rel="noopener" aria-label="GitHub Profile">
+          <i data-lucide="github"></i>
+        </a>
+        <a href="mailto:deepanmanickam260319@gmail.com" aria-label="Send Email">
+          <i data-lucide="mail"></i>
+        </a>
+        <a href="tel:+918667434342" aria-label="Call Phone">
+          <i data-lucide="phone"></i>
+        </a>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator" aria-hidden="true">
+      <a href="#about" aria-label="Scroll down to About section">
+        <div class="mouse-icon">
+          <div class="wheel"></div>
+        </div>
+        <span>Scroll Down</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about" class="about-section scroll-reveal">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tagline">01. Overview</span>
+        <h2 class="section-title">About Me</h2>
+        <div class="title-underline"></div>
+      </div>
+      
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="about-paragraph">
+            I am a highly driven Computer Science Engineer with a specialized <strong>M.Tech from VIT Vellore</strong> and practical experience in telecom-scale workflows at <strong>Nokia</strong>. My expertise bridges the gap between clean application development and robust infrastructure reliability.
+          </p>
+          <p class="about-paragraph">
+            From automating critical network components and executing network traces to building containerized GenAI-powered web platforms, I focus on performance, scalability, and maintainability. I thrive on solving complex distributed system bottlenecks, designing elegant database architectures, and deploying highly automated solutions.
+          </p>
+          
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <div class="highlight-icon"><i data-lucide="terminal"></i></div>
+              <h3>Systems Engineering</h3>
+              <p>Developing resilient backends using Java (Spring Boot) and Python (FastAPI/Flask).</p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon"><i data-lucide="shield-check"></i></div>
+              <h3>Quality &amp; Automation</h3>
+              <p>Designing automation scripts (Robot Framework, REST APIs) for telecom-scale routing.</p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon"><i data-lucide="cloud"></i></div>
+              <h3>DevOps &amp; Clouds</h3>
+              <p>Setting up CI/CD pipes, container environments (Docker, K8s), and cloud nodes (AWS EC2, S3).</p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon"><i data-lucide="brain"></i></div>
+              <h3>Deep Learning &amp; AI</h3>
+              <p>Researching Generative Adversarial Networks (DCGAN) with publications in IEEE Xplore.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-visual">
+          <div class="image-wrapper">
+            <div class="image-inner">
+              <img src="Photo.jpg" alt="Deepan M" class="about-image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience Section -->
+  <section id="experience" class="experience-section scroll-reveal">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tagline">02. Career History</span>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="title-underline"></div>
+      </div>
+      
+      <div class="timeline-container">
+        <!-- Nokia Card -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content glass-card">
+            <div class="timeline-header">
+              <div class="company-logo-container">
+                <span class="company-logo">NK</span>
+              </div>
+              <div class="title-company-info">
+                <h3>Intern - Software Automation &amp; Systems</h3>
+                <span class="company-name text-gradient">Nokia</span>
+              </div>
+              <span class="work-duration">Aug 2024 – May 2025</span>
+            </div>
+            
+            <div class="timeline-body">
+              <p class="work-summary">
+                Contributed to the validation and maintenance of distributed telecom cores and user equipment control workflows, ensuring production-like stability and retro-compatibility.
+              </p>
+              
+              <ul class="work-details">
+                <li>
+                  <i data-lucide="play-circle"></i>
+                  <span><strong>Python Automation Scripting:</strong> Architected robust regression validations utilizing the Robot Framework and REST APIs, verifying telecom workflows (VoLTE calling, emergency call routes, data transfer loops) across multi-node distributed network nodes.</span>
+                </li>
+                <li>
+                  <i data-lucide="search-code"></i>
+                  <span><strong>Anomalies and Debugging:</strong> Monitored system metrics, parsed distributed logs, and inspected user plane network packets using Wireshark to isolate bottlenecks and support root-cause investigations.</span>
+                </li>
+                <li>
+                  <i data-lucide="refresh-cw"></i>
+                  <span><strong>Backward Compatibility &amp; Upgrades:</strong> Assured continuous availability by testing migration paths, backward compatibility, and software rollouts in sandbox telecom environments.</span>
+                </li>
+                <li>
+                  <i data-lucide="cpu"></i>
+                  <span><strong>Hardware &amp; RF Simulation:</strong> Coordinated hardware-in-the-loop validation using JBOX and Vysor, monitoring live RF control systems and remote user equipment interfaces.</span>
+                </li>
+                <li>
+                  <i data-lucide="users"></i>
+                  <span><strong>Cross-Functional Collaboration:</strong> Interacted daily with design, networking, and QA teams to reproduce environment failures and maintain the highest levels of service delivery.</span>
+                </li>
+              </ul>
+              
+              <div class="work-skills-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Robot Framework</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">Wireshark</span>
+                <span class="tag">JBOX</span>
+                <span class="tag">Log Analysis</span>
+                <span class="tag">Distributed Systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section id="skills" class="skills-section scroll-reveal">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tagline">03. Tech Stack</span>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="title-underline"></div>
+      </div>
+      
+      <!-- Skill Dashboard Tabs -->
+      <div class="skills-dashboard glass-card">
+        <div class="skills-tabs" role="tablist" aria-label="Technical Skill Categories">
+          <button class="tab-btn active" id="tab-languages" role="tab" aria-selected="true" aria-controls="panel-languages" tabindex="0">Languages</button>
+          <button class="tab-btn" id="tab-devops" role="tab" aria-selected="false" aria-controls="panel-devops" tabindex="-1">DevOps &amp; Cloud</button>
+          <button class="tab-btn" id="tab-frameworks" role="tab" aria-selected="false" aria-controls="panel-frameworks" tabindex="-1">Frameworks</button>
+          <button class="tab-btn" id="tab-tools" role="tab" aria-selected="false" aria-controls="panel-tools" tabindex="-1">Tools &amp; Libraries</button>
+        </div>
+        
+        <!-- Panel 1: Languages -->
+        <div class="tab-panel active" id="panel-languages" role="tabpanel" aria-labelledby="tab-languages">
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Python</span>
+                <span class="skill-percentage">95%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 95%"></div></div>
+              <p class="skill-desc">Primary automation, ML modeling (GANs, PyTorch), and backend API (FastAPI, Flask) script language.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Java</span>
+                <span class="skill-percentage">88%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 88%"></div></div>
+              <p class="skill-desc">Object-oriented application building, Spring Boot APIs, and complex backend core patterns.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">SQL</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 85%"></div></div>
+              <p class="skill-desc">Relational schema design, complex query optimization, joins, indexing, and transactional integrity.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Shell / Linux CLI</span>
+                <span class="skill-percentage">82%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 82%"></div></div>
+              <p class="skill-desc">Bash scripting, environment variables, system daemon logging, and process control in Linux environments.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 2: DevOps -->
+        <div class="tab-panel" id="panel-devops" role="tabpanel" aria-labelledby="tab-devops" hidden>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Docker</span>
+                <span class="skill-percentage">90%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 90%"></div></div>
+              <p class="skill-desc">Multi-stage builds, compose file orchestration, base-image minimization, and network bridges.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Kubernetes</span>
+                <span class="skill-percentage">75%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 75%"></div></div>
+              <p class="skill-desc">Deployment configurations, pod scaling, local minikube clusters, services, and volume maps.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">AWS (EC2, S3)</span>
+                <span class="skill-percentage">80%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 80%"></div></div>
+              <p class="skill-desc">Cloud node provisioning, security groups, IAM policy management, and S3 file bucket stores.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Linux Admin / Logs</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 85%"></div></div>
+              <p class="skill-desc">System logs extraction (`journalctl`, `syslog`), process analysis, network port mappings, and permissions.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 3: Frameworks -->
+        <div class="tab-panel" id="panel-frameworks" role="tabpanel" aria-labelledby="tab-frameworks" hidden>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Spring Boot</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 85%"></div></div>
+              <p class="skill-desc">Microservice design, JPA/Hibernate mapping, MVC web modules, and security integrations.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">FastAPI / Flask</span>
+                <span class="skill-percentage">90%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 90%"></div></div>
+              <p class="skill-desc">High-speed Python APIs, asynchronous endpoints, request validation, and AI pipeline backends.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">React / Next.js</span>
+                <span class="skill-percentage">80%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 80%"></div></div>
+              <p class="skill-desc">SPA structure, state hooks, responsive layouts, modular styles, and API integrations.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Robot Framework</span>
+                <span class="skill-percentage">92%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 92%"></div></div>
+              <p class="skill-desc">Keyword-driven automation suites, custom Selenium/REST libraries, and test reports formatting.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">TensorFlow / Keras</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 85%"></div></div>
+              <p class="skill-desc">Deep learning modelling, CNN networks, GAN implementation, training steps, and hyperparameter tuning.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Flutter</span>
+                <span class="skill-percentage">70%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 70%"></div></div>
+              <p class="skill-desc">Cross-platform mobile UI development, widget hierarchies, and basic client-side state maps.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 4: Tools -->
+        <div class="tab-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Wireshark</span>
+                <span class="skill-percentage">90%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 90%"></div></div>
+              <p class="skill-desc">Network packet capturing, SIP/VoLTE protocol decodes, packet loss diagnostics, and user-plane traces.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">Git &amp; GitHub</span>
+                <span class="skill-percentage">92%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 92%"></div></div>
+              <p class="skill-desc">Branching logic, pull requests reviews, conflict resolves, tagging, and repository structures.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">JBOX &amp; Vysor</span>
+                <span class="skill-percentage">88%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 88%"></div></div>
+              <p class="skill-desc">Device interface virtualization, remote command executions, and RF signal monitoring tools.</p>
+            </div>
+            <div class="skill-card">
+              <div class="skill-info">
+                <span class="skill-name">REST APIs / Postman</span>
+                <span class="skill-percentage">90%</span>
+              </div>
+              <div class="skill-bar-container"><div class="skill-bar-progress" style="width: 90%"></div></div>
+              <p class="skill-desc">Endpoint mocking, validation, JWT auth schemes, payloads structures, and API profiling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section id="projects" class="projects-section scroll-reveal">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tagline">04. Engineering Portfolio</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="title-underline"></div>
+      </div>
+      
+      <div class="projects-grid">
+        <!-- Project 1: TrendMindAI -->
+        <div class="project-card glass-card">
+          <div class="project-card-header">
+            <span class="project-badge">AI &amp; DevOps</span>
+            <div class="project-icons">
+              <a href="https://github.com/Deepan200201/TrendMindAI" target="_blank" rel="noopener" class="proj-link" aria-label="TrendMindAI GitHub Repository"><i data-lucide="github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-card-title">TrendMindAI</h3>
+          <p class="project-card-excerpt">Containerized AI analytics platform clustering user play reviews into actionable trends using Gemini LLM.</p>
+          <div class="project-card-tech">
+            <span>React</span>
+            <span>Flask</span>
+            <span>Docker</span>
+            <span>Gemini LLM</span>
+          </div>
+          <a href="trendmindai.html" class="btn btn-card-details">
+            <span>Explore Project</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Project 3: GitShop -->
+        <div class="project-card glass-card">
+          <div class="project-card-header">
+            <span class="project-badge">Full Stack</span>
+            <div class="project-icons">
+              <a href="https://github.com/Deepan200201/GitShop" target="_blank" rel="noopener" class="proj-link" aria-label="GitShop GitHub Repository"><i data-lucide="github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-card-title">GitShop</h3>
+          <p class="project-card-excerpt">High-performance modular e-commerce platform with asynchronous PDF invoice generation engine.</p>
+          <div class="project-card-tech">
+            <span>FastAPI</span>
+            <span>Next.js 14</span>
+            <span>MySQL</span>
+            <span>Docker</span>
+          </div>
+          <a href="gitshop.html" class="btn btn-card-details">
+            <span>Explore Project</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Project 4: CoinSplit -->
+        <div class="project-card glass-card">
+          <div class="project-card-header">
+            <span class="project-badge">Web Application</span>
+            <div class="project-icons">
+              <a href="https://github.com/Deepan200201/CoinSplit" target="_blank" rel="noopener" class="proj-link" aria-label="CoinSplit GitHub Repository"><i data-lucide="github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-card-title">CoinSplit</h3>
+          <p class="project-card-excerpt">Real-time expense-sharing app with minimal debt settling transaction algorithms.</p>
+          <div class="project-card-tech">
+            <span>React</span>
+            <span>Spring Boot</span>
+            <span>MySQL</span>
+            <span>Tailwind CSS</span>
+          </div>
+          <a href="coinsplit.html" class="btn btn-card-details">
+            <span>Explore Project</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Publication Section Highlight -->
+      <div class="publication-highlight glass-card scroll-reveal">
+        <div class="pub-badge"><i data-lucide="book-open"></i> Published Paper</div>
+        <div class="pub-content">
+          <h3>Early Renaissance Art Generation using DCGAN</h3>
+          <p class="pub-authors">Deepan M. &mdash; Published in <strong>IEEE Xplore</strong></p>
+          <p class="pub-summary">
+            Developed a Deep Convolutional Generative Adversarial Network (DCGAN) leveraging custom data augmentation techniques tailored for Renaissance-style art parameters, replicating historical artistic compositions.
+          </p>
+          <div class="pub-actions">
+            <a href="https://ieeexplore.ieee.org/document/10113079" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              <span>Read IEEE Publication</span>
+              <i data-lucide="external-link"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="education-section scroll-reveal">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tagline">05. Academic Background</span>
+        <h2 class="section-title">Education</h2>
+        <div class="title-underline"></div>
+      </div>
+      
+      <div class="education-grid">
+        <div class="education-card glass-card">
+          <div class="edu-header">
+            <span class="edu-icon"><i data-lucide="graduation-cap"></i></span>
+            <div class="edu-meta">
+              <span class="edu-duration">2023 &ndash; 2025</span>
+              <h3>M.Tech in Computer Science &amp; Engineering</h3>
+              <span class="edu-school text-gradient">Vellore Institute of Technology, Vellore</span>
+            </div>
+          </div>
+          <div class="edu-body">
+            <p>Advanced studies with emphasis on distributed systems cloud architectures, deep learning algorithms, machine learning algorithms, and software security matrices.</p>
+            <div class="edu-gpa">
+              <span class="gpa-label">CGPA</span>
+              <span class="gpa-val">8.69 / 10.0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="education-card glass-card">
+          <div class="edu-header">
+            <span class="edu-icon"><i data-lucide="graduation-cap"></i></span>
+            <div class="edu-meta">
+              <span class="edu-duration">2019 &ndash; 2023</span>
+              <h3>B.Tech in Computer Science &amp; Engineering</h3>
+              <span class="edu-school text-gradient">Amrita Vishwa Vidyapeetham, Chennai</span>
+            </div>
+          </div>
+          <div class="edu-body">
+            <p>Foundational software engineering training, covering data structures and algorithms, database management, networks protocols, and operating systems.</p>
+            <div class="edu-gpa">
+              <span class="gpa-label">CGPA</span>
+              <span class="gpa-val">8.15 / 10.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="certifications-section scroll-reveal">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tagline">06. Continuous Learning</span>
+        <h2 class="section-title">Certifications</h2>
+        <div class="title-underline"></div>
+      </div>
+      
+      <div class="certifications-grid">
+        <div class="cert-card glass-card">
+          <div class="cert-icon-box"><i data-lucide="award"></i></div>
+          <div class="cert-details">
+            <h3>Generative AI for Everyone</h3>
+            <p class="cert-issuer">DeepLearning.AI (Coursera)</p>
+            <p class="cert-desc">Core foundational concepts in Large Language Model applications, prompt design guidelines, and AI safety practices.</p>
+          </div>
+        </div>
+
+        <div class="cert-card glass-card">
+          <div class="cert-icon-box"><i data-lucide="award"></i></div>
+          <div class="cert-details">
+            <h3>Generative AI with Large Language Models</h3>
+            <p class="cert-issuer">DeepLearning.AI &amp; AWS (Coursera)</p>
+            <p class="cert-desc">Techniques for fine-tuning LLMs, RLHF parameters, parameter-efficient training (PEFT/LoRA), and agent workflows.</p>
+          </div>
+        </div>
+
+        <div class="cert-card glass-card">
+          <div class="cert-icon-box"><i data-lucide="award"></i></div>
+          <div class="cert-details">
+            <h3>Generative AI Foundations Program</h3>
+            <p class="cert-issuer">upGrad &amp; Microsoft</p>
+            <p class="cert-desc">Azure Cognitive services integration, OpenAI API configurations, vector search indexes, and semantic search setups.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section scroll-reveal">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tagline">07. Get In Touch</span>
+        <h2 class="section-title">Contact Information</h2>
+        <div class="title-underline"></div>
+      </div>
+      
+      <div class="contact-grid">
+        <div class="contact-info-cards">
+          <h3>Let's Collaborate</h3>
+          <p class="contact-intro">
+            I am currently open to full-time roles in <strong>Software Engineering, Backend Development, Devops/SRE, and AI/ML</strong>. If you have an exciting position or want to discuss a project, feel free to reach out.
+          </p>
+          
+          <div class="info-card glass-card">
+            <div class="info-icon"><i data-lucide="mail"></i></div>
+            <div class="info-text">
+              <span>Email</span>
+              <a href="mailto:deepanmanickam260319@gmail.com">deepanmanickam260319@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <div class="info-icon"><i data-lucide="phone"></i></div>
+            <div class="info-text">
+              <span>Phone</span>
+              <a href="tel:+918667434342">+91 86674 34342</a>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <div class="info-icon"><i data-lucide="map-pin"></i></div>
+            <div class="info-text">
+              <span>Location</span>
+              <p>Chennai / Vellore, India (Open to Relocation)</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form-box glass-card">
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <input type="text" id="form-name" class="form-input" placeholder=" " required>
+              <label for="form-name" class="form-label">Full Name</label>
+              <span class="form-error">Please enter your name</span>
+            </div>
+            
+            <div class="form-group">
+              <input type="email" id="form-email" class="form-input" placeholder=" " required>
+              <label for="form-email" class="form-label">Email Address</label>
+              <span class="form-error">Please enter a valid email</span>
+            </div>
+
+            <div class="form-group">
+              <input type="text" id="form-subject" class="form-input" placeholder=" " required>
+              <label for="form-subject" class="form-label">Subject</label>
+              <span class="form-error">Please specify a subject</span>
+            </div>
+
+            <div class="form-group">
+              <textarea id="form-message" class="form-input form-textarea" placeholder=" " required></textarea>
+              <label for="form-message" class="form-label">Your Message</label>
+              <span class="form-error">Please write a message</span>
+            </div>
+            
+            <button type="submit" id="form-submit" class="btn btn-primary btn-block">
+              <span>Send Message</span>
+              <i data-lucide="send"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <p class="footer-copy">&copy; 2026 Deepan M. All Rights Reserved.</p>
+      <p class="footer-tag">Designed &amp; Engineered with Passion</p>
+      <div class="footer-socials">
+        <a href="https://linkedin.com/in/deepan-manickam" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
+          <i data-lucide="linkedin"></i>
+        </a>
+        <a href="https://github.com/Deepan200201" target="_blank" rel="noopener" aria-label="GitHub Profile">
+          <i data-lucide="github"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Elements -->
+  <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+    <i data-lucide="chevrons-up"></i>
+  </button>
+
+
+
+  <!-- Custom Scripts -->
+  <script src="js/app.js"></script>
+</body>
+</html>

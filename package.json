@@ -1,0 +1,13 @@
+{
+  "name": "deepan-portfolio",
+  "version": "1.0.0",
+  "description": "Deepan M | Personal Portfolio",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -l 8083",
+    "dev": "serve -l 8083"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
